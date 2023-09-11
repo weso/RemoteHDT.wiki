@@ -1,2 +1,3 @@
 - [ ] Be able to fit larger than RAM datasets
 - [ ] Explore what we are good at
+- [ ] Store the HashSet inside the Zarr directory (somewhere)

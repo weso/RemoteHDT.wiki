@@ -1,2 +1,1 @@
-
-***
+- [ ] Explore what we are good at

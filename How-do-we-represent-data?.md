@@ -2,6 +2,10 @@
 
 Data is arranged in RemoteHDT as follows. First, we create a dictionary of non-repeated data, where each entry represents a mapping between a URI and a number. As such, we can highly compress the information stored in the resulting dump. Second, a 3-dimensional unweighted sparse matrix is created, where each axis represents either the Subjects, the Predicates, or the Objects. The way data is oriented can be arbitrarily chosen. To put it into perspective, provided the SPO orientation; data is going to be stored in s matrices, one per _different_ subject, where rows represent the predicates and columns the objects. The shape of each of the individual matrices will be p x o, where p is the number of unique predicates, and o is the same for the objects. At the end, we will have a 3-dimensional array having the shape of s x p x o. In case there's a mapping between a subject, predicate, and object, that is a triple, a 1 will be stored at its corresponding position in the array; a 0 will be stored otherwise.
 
+### Sparse Arrays
+
+It is worth mentioning that arrays in this model are said to be sparse, as most of the elements are 0. As such, it is interesting to be aware of that as we could highly increase the performance of queries. As such, we could highly compress matrices and evaluating only parts of the computation; to put an example, if we multiply two matrices and all the values in a row of the first factor are 0, we know that the results in which that row is involved will be 0 in any case. Hence, we can perform some techniques related to early evaluations, or any other optimization for Sparse matrices.
+
 ## Example
 
 Having the following RDF dataset, serialized in Turtle, let us see how it is stored in RemoteHDT.

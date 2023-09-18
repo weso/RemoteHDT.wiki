@@ -1,4 +1,4 @@
-Recall from the [model description](https://github.com/weso/RemoteHDT/wiki/How-do-we-represent-data%3F#the-model-in-a-nutshell) that we are storing values following a Matrix representation. As such, we can make use of Matrix operations for performing the usual queries. This can potentially increase the computational speed. To put it simply, let us continue with the description that we introduced in the [model description](https://github.com/weso/RemoteHDT/wiki/How-do-we-represent-data%3F#the-model-in-a-nutshell). Note that we will make use of the Subject-Object-Predicate reference system; as such, the Axis(0) will correspond to the Subjects, while the Axis(1) will be the Predicates, and the Axis(2) stands for the Objects in the resulting array. See the image below for more detains on the Axis of Multidimensional Arrays.
+Recall from the [model description](https://github.com/weso/RemoteHDT/wiki/How-do-we-represent-data%3F#the-model-in-a-nutshell) that we are storing values following a Matrix representation. As such, we can make use of Matrix operations for performing the usual queries. This can potentially increase the computational speed. To put it simply, let us see an example continuing with the framework that we introduced in the [model description](https://github.com/weso/RemoteHDT/wiki/How-do-we-represent-data%3F#the-model-in-a-nutshell). Note that we will make use of the Subject-Object-Predicate reference system; as such, the Axis(0) will correspond to the Subjects, while the Axis(1) will be the Predicates, and the Axis(2) stands for the Objects in the resulting array. See the image below for more detains on the Axis of Multidimensional Arrays.
 
 <center>
     <img src="https://github.com/weso/RemoteHDT/assets/65736636/d70aea1a-3abd-47bf-9bc5-5f24beda8faf">
@@ -34,9 +34,9 @@ I · M = Matrix(Predicates x Objects)
 ```
 
 ```
-0 = Matrix(Predicates x Predicates)
+F = Matrix(Predicates x Predicates)
 M = Matrix(Predicates x Objects)
-0 · M = Matrix(Predicates x Objects)
+F · M = Matrix(Predicates x Objects)
 
 [[0, 0, 0, 0, 0, 0, 0, 0],   [[0, 0, 0, 0, 0, 0, 0, 0, 0],    [[0, 0, 0, 0, 0, 0, 0, 0, 0],
  [0, 0, 0, 0, 0, 0, 0, 0],    [0, 0, 0, 0, 0, 0, 0, 0, 0],     [0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -60,12 +60,12 @@ WHERE {
 }
 ```
 
-The way this is achieved using our engine is as follows. Recall the resulting array in the aforementioned example. We want to match the triples where there's a 1 in the 7th row. That is, we have to multiply the vector `[0, 0, 0, 0, 0, 0, 0, 1]` by each Predicate-Object matrix. Note that the order is crucial. To put an example, let us simplify it using only the matrix corresponding to the first Subject.
+The way this is achieved using our engine is as follows. Recall the resulting array in the aforementioned example. We want to match the triples where there's a 1 in the 7th row. In a similar manner to what we have described before, if we multiply each Predicate-Object matrix by a diagonal array where we can find a 1 in the 7th row, we will obtain a new matrix where all the elements are discarded except from those in the 7th row. Note that the order in which we compute the product of both factors is crucial. For the case of retrieving the Predicates, we have to put the Predicate-Object matrix as the second factor. To put an example, let us see how this is computed for the Predicate-Object matrix corresponding to the first Subject.
 
 ```
-0 = Matrix(Predicates x Predicates)
+F = Matrix(Predicates x Predicates)
 M = Matrix(Predicates x Objects)
-0 · M = Matrix(Predicates x Objects)
+F · M = Matrix(Predicates x Objects)
 
 [[0, 0, 0, 0, 0, 0, 0, 0],   [[0, 0, 0, 0, 0, 0, 0, 0, 0],    [[0, 0, 0, 0, 0, 0, 0, 0, 0],
  [0, 0, 0, 0, 0, 0, 0, 0],    [0, 0, 0, 0, 0, 0, 0, 0, 0],     [0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -77,7 +77,43 @@ M = Matrix(Predicates x Objects)
  [0, 0, 0, 0, 0, 0, 0, 0]]    [0, 0, 0, 0, 1, 0, 0, 0, 0]]     [0, 0, 0, 0, 0, 0, 0, 0, 0]],
 ```
 
-In case we would like to select any predicate, we would have to do the same, but multiplying the Predicate-Object matrix by the desired vector. In this case, instead of a row vector, we would have to use a columnar-vector.
+In case we would like to retrieve not just one predicate, but several, as in the following example:
+
+```
+PREFIX :  <http://example.org/>
+SELECT *
+WHERE {
+    ?subject :instanceOf | :country ?object .
+}
+```
+
+We could rewrite the factor matrix as the sum of the two factor matrices for each of the queries separate; that is, the sum of the factor matrix for `?subject :instanceOf ?object` and `?subject :country ?object`. This can be obtained as follows:
+
+```
+F = Matrix(Predicates x Predicates)
+M = Matrix(Predicates x Objects)
+(F1 + F2) · M = Matrix(Predicates x Objects)
+
+F1 = [[0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0]];
+
+F2 = [[0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0]];
+
+F = F1 + F2;
+```
 
 ## Select by Object
 
@@ -91,8 +127,8 @@ WHERE {
 
 ```
 M = Matrix(Predicates x Objects)
-0 = Matrix(Objects x Objects)
-M · 0 = Matrix(Predicates x Objects)
+F = Matrix(Objects x Objects)
+M · F = Matrix(Predicates x Objects)
 
 [[0, 0, 0, 0, 0, 0, 0, 0, 0],   [[0, 0, 0, 0, 0, 0, 0, 0, 0],    [[0, 0, 0, 0, 0, 0, 0, 0, 0],
  [0, 0, 0, 0, 0, 0, 0, 0, 0],    [0, 0, 0, 0, 0, 0, 0, 0, 0],     [0, 0, 0, 0, 0, 0, 0, 0, 0],

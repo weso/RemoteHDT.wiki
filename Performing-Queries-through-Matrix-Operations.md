@@ -1,8 +1,8 @@
 Recall from the [model description](https://github.com/weso/RemoteHDT/wiki/How-do-we-represent-data%3F#the-model-in-a-nutshell) that we are storing values following a Matrix representation. As such, we can make use of Matrix operations for performing the usual queries. This can potentially increase the computational speed. To put it simply, let us see an example continuing with the framework that we introduced in the [model description](https://github.com/weso/RemoteHDT/wiki/How-do-we-represent-data%3F#the-model-in-a-nutshell). Note that we will make use of the Subject-Object-Predicate reference system; as such, the Axis(0) will correspond to the Subjects, while the Axis(1) will be the Predicates, and the Axis(2) stands for the Objects in the resulting array. See the image below for more detains on the Axis of Multidimensional Arrays.
 
-<center>
-    <img src="https://github.com/weso/RemoteHDT/assets/65736636/d70aea1a-3abd-47bf-9bc5-5f24beda8faf">
-</center>
+<p align="center" width="100%">
+    <img src="https://github.com/weso/RemoteHDT/assets/65736636/d70aea1a-3abd-47bf-9bc5-5f24beda8faf" width="33%">
+</p>
 
 ## Select by Subject
 

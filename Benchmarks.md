@@ -1,0 +1,23 @@
+## Description of the system
+
+For us to run the experiments we will use a machine proprietary of the [Web Semantic Research Group (WESO)](https://www.weso.es/) of the _University of Oviedo_. The machine has the following characteristics:
+
+* **CPU**: Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz (12 cores and 24 threads)
+* **RAM**: 40GB
+* **OS**: Ubuntu 20.04.3 LTS
+
+## RemoteHDT Serialization
+
+⚠️ Note that the following is just a comparison between the different released versions, and should not be seen as the actual performance of the program in your system.
+
+| Version |                    Description                   | ZARR Size | Nº Threads | Execution Time (s.) | RAM (GB) |
+|:-------:|:------------------------------------------------:|:---------:|:----------:|:-------------------:|:--------:|
+|  v0.0.1 | Baseline                                         |           |      1     |                     |    2.14  |
+|  v0.0.2 | Multi-threaded and cartesian product implemented |           |     16     |                     |    2.25  |
+
+## RemoteHDT Deserialization
+
+## RemoteHDT vs. SPARQL Queries
+
+
+

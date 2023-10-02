@@ -6,15 +6,19 @@ For us to run the experiments we will use a machine proprietary of the [Web Sema
 * **RAM**: 40GB
 * **OS**: Ubuntu 20.04.3 LTS
 
+## Description of the dataset
+
+
+
 ## RemoteHDT Serialization
 
 ⚠️ Note that the following is just a comparison between the different released versions, and should not be seen as the actual performance of the program in your system.
 
-| Version |                    Description                   | ZARR Size | Nº Threads | Execution Time (s.) | RAM (GB) |
-|:-------:|:------------------------------------------------:|:---------:|:----------:|:-------------------:|:--------:|
-|  v0.0.1 | Baseline                                         |           |      1     |                     |          |
-|  v0.0.2 | Multi-threaded and cartesian product implemented |           |     16     |                     |          |
-|  v0.0.3 | Multi-threaded and main loop simplified          |           |     16     |       1,920.18      |    38.5  |
+| Version |                    Description                   | ZARR Size | Nº Threads | Execution Time (s.) | RAM (GB) | Resulting dump (GB) |
+|:-------:|:------------------------------------------------:|:---------:|:----------:|:-------------------:|:--------:|:-------------------:|
+|  v0.0.1 | Baseline                                         |           |      1     |                     |          |                     |
+|  v0.0.2 | Multi-threaded and cartesian product implemented |           |     16     |                     |          |                     |
+|  v0.0.3 | Multi-threaded and main loop simplified          |           |     16     |       1,920.18      |    38.5  |         4.02        |
 
 ## RemoteHDT Deserialization
 

@@ -12,8 +12,9 @@ For us to run the experiments we will use a machine proprietary of the [Web Sema
 
 | Version |                    Description                   | ZARR Size | Nº Threads | Execution Time (s.) | RAM (GB) |
 |:-------:|:------------------------------------------------:|:---------:|:----------:|:-------------------:|:--------:|
-|  v0.0.1 | Baseline                                         |           |      1     |                     |    2.14  |
-|  v0.0.2 | Multi-threaded and cartesian product implemented |           |     16     |                     |    2.25  |
+|  v0.0.1 | Baseline                                         |           |      1     |                     |          |
+|  v0.0.2 | Multi-threaded and cartesian product implemented |           |     16     |                     |          |
+|  v0.0.3 | Multi-threaded and main loop simplified          |           |     16     |       1,920.18      |    38.5  |
 
 ## RemoteHDT Deserialization
 

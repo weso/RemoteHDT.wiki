@@ -16,7 +16,7 @@ We have created the 1-University LUBM dataset, with the following characteristic
 * **Triples**:
 * **Size**: 8.268 MB
 
-## RemoteHDT Serialization
+## RemoteHDT Import (N-Triples to ZARR)
 
 ⚠️ Note that the following is just a comparison between the different released versions, and should not be seen as the actual performance of the program in your system.
 

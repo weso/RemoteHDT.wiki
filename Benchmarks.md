@@ -8,7 +8,13 @@ For us to run the experiments we will use a machine proprietary of the [Web Sema
 
 ## Description of the dataset
 
+We have created the 1-University LUBM dataset, with the following characteristics:
 
+* **Subjects**:
+* **Predicates**:
+* **Objects**:
+* **Triples**:
+* **Size**: 8.268 MB
 
 ## RemoteHDT Serialization
 

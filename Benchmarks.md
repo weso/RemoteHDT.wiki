@@ -20,11 +20,11 @@ We have created the 1-University LUBM dataset, with the following characteristic
 
 ⚠️ Note that the following is just a comparison between the different released versions, and should not be seen as the actual performance of the program in your system.
 
-| Version |                    Description                   | ZARR Size | Nº Threads | Execution Time (s.) | RAM (GB) | Resulting dump (GB) |
-|:-------:|:------------------------------------------------:|:---------:|:----------:|:-------------------:|:--------:|:-------------------:|
-|  v0.0.1 | Baseline                                         |           |      1     |                     |          |                     |
-|  v0.0.2 | Multi-threaded and cartesian product implemented |           |     16     |                     |          |                     |
-|  v0.0.3 | Multi-threaded and main loop simplified          |           |     16     |       1,920.18      |    38.5  |         4.02        |
+| Version |                    Description                   | ZARR Size | Nº Threads | Time (s.) | RAM (GB) | Resulting dump (GB) |     Complexity   |
+|:-------:|:------------------------------------------------:|:---------:|:----------:|:---------:|:--------:|:-------------------:|:----------------:|
+|  v0.0.1 | Baseline                                         |           |      1     |           |          |                     | O(n<sup>3</sup>) |
+|  v0.0.2 | Multi-threaded and cartesian product implemented |           |     16     |           |          |                     | O(n<sup>3</sup>) |
+|  v0.0.3 | Multi-threaded and main loop simplified          |           |     16     |  1,920.18 |   38.5   |         4.02        |       O(n)       |
 
 ## RemoteHDT Deserialization
 

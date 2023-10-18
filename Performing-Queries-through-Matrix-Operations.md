@@ -50,7 +50,7 @@ F · M = Matrix(Predicates x Objects)
 
 ## Select by Predicate
 
-A more complex and interesting example is finding all the triples matching a certain predicate. What we are going to do is to retrieve all the triples where the predicate is `:instaceOf`. That is, we are willing to replicate the following SPARQL query:
+A more complex and interesting example is finding all the triples matching a certain predicate. What we are going to do is to retrieve all the triples where the predicate is `:instanceOf`. That is, we are willing to replicate the following SPARQL query:
 
 ```
 PREFIX :  <http://example.org/>

@@ -57,4 +57,8 @@ Lastly, the three-dimensional matrix will be created where for each Triple in th
  [["http://example.org/GCHQ"]]] // --> Organization Shape
 ```
 
+### Constraints
+
+- We will work with properties that are not repeated.
+- For the time now, the system accepts just 1-1 cardinalities.
 

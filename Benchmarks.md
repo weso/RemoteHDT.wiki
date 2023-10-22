@@ -27,7 +27,7 @@ We have created the 1-University LUBM dataset, with the following characteristic
 |  v0.0.3 | Loop simplified                                  |     1   |           |          |                |       O(n)       |      ❌     |
 |  v0.0.4 | Compression implemented                          |     1   |           |          |                |       O(n)       |      ✅     |
 |  v0.0.5 | Multi-threaded, loop simplified and Compression  |    16   |   156.12  |   11.1   |    4.443558    |       O(n)       |      ✅     |
-|  v0.0.6 | Multi-threaded, loop simplified and Compression  |    16   |    14.08  |   0.80   |    204.4581    |       O(n)       |      ✅     |
+|  v0.0.6 | v0.0.5 + using Chunks for creating the dataset   |    16   |    14.08  |   0.80   |    204.4581    |       O(n)       |      ✅     |
 
 ## RemoteHDT Deserialization
 

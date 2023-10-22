@@ -24,7 +24,9 @@ We have created the 1-University LUBM dataset, with the following characteristic
 |:-------:|:------------------------------------------------:|:-------:|:---------:|:--------:|:--------------:|:----------------:|:-----------:|
 |  v0.0.1 | Baseline                                         |     1   |           |          |                | O(n<sup>3</sup>) |      ❌     |
 |  v0.0.2 | Multi-threaded and cartesian product implemented |    16   |           |          |                | O(n<sup>3</sup>) |      ❌     |
-|  v0.0.3 | Multi-threaded and main loop simplified          |    16   |  1,920.18 |   38.5   |      4.02      |       O(n)       |      ❌     |
+|  v0.0.3 | Loop simplified                                  |     1   |           |          |                |       O(n)       |      ❌     |
+|  v0.0.4 | Compression implemented                          |     1   |           |          |                |       O(n)       |      ✅     |
+|  v0.0.5 | Multi-threaded, loop simplified and Compression  |    16   |           |          |                |       O(n)       |      ✅     |
 
 ## RemoteHDT Deserialization
 

@@ -43,6 +43,6 @@ We have created the 1-University LUBM dataset, with the following characteristic
 | Version |                    Description                   | Threads | Time (s.) | RAM (GB) | Compression |
 |:-------:|:------------------------------------------------:|:-------:|:---------:|:--------:|:-----------:|
 |  v0.0.7 | Baseline                                         |     1   |    90.94  |   12.33   |      ✅     |
-|  v0.0.8 | Chunk-based approach                             |     1   |     2.81  |    0.01   |      ✅     |
+|  v0.0.8 | Chunk-based approach                             |     1   |    2.81*  |    0.01   |      ✅     |
 
 

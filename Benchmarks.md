@@ -10,10 +10,10 @@ For us to run the experiments we will use a machine proprietary of the [Web Sema
 
 We have created the 1-University LUBM dataset, with the following characteristics:
 
-* **Subjects**:
-* **Predicates**:
-* **Objects**:
-* **Triples**:
+* **Subjects**: 17,175
+* **Predicates**: 18
+* **Objects**: 13,948
+* **Triples**: 151,388
 * **Size**: 8.268 MB
 
 ## RemoteHDT Import (N-Triples to ZARR)
@@ -28,10 +28,20 @@ We have created the 1-University LUBM dataset, with the following characteristic
 |  v0.0.4 | Compression implemented                          |     1   |           |          |                |       O(n)       |      ✅     |
 |  v0.0.5 | Multi-threaded, loop simplified and Compression  |    16   |   156.12  |   11.1   |    4.443558    |       O(n)       |      ✅     |
 |  v0.0.6 | v0.0.5 + using Chunks for creating the dataset   |    16   |    14.08  |   0.80   |    204.4581    |       O(n)       |      ✅     |
+|  v0.0.6 | Getting back to a pseudo multithreaded version   |    16   |    33.00  |   0.03   |    204.4581    |       O(n)       |      ✅     |
 
 ## RemoteHDT Deserialization
 
+| Version |                    Description                   | Threads | Time (s.) | RAM (GB) | Compression |
+|:-------:|:------------------------------------------------:|:-------:|:---------:|:--------:|:-----------:|
+|  v0.0.7 | Baseline                                         |     1   |    28.57  |   3.95   |      ✅     |
+
 ## RemoteHDT vs. SPARQL Queries
 
+⚠️ Note that the following tests were performed using the SPO orientation for getting the first predicate
+
+| Version |                    Description                   | Threads | Time (s.) | RAM (GB) | Compression |
+|:-------:|:------------------------------------------------:|:-------:|:---------:|:--------:|:-----------:|
+|  v0.0.7 | Baseline                                         |     1   |    90.94  |   12.33   |      ✅     |
 
 

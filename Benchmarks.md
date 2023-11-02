@@ -42,7 +42,27 @@ We have created the 1-University LUBM dataset, with the following characteristic
 
 | Version |                    Description                   | Threads | Time (s.) | RAM (GB) | Compression |
 |:-------:|:------------------------------------------------:|:-------:|:---------:|:--------:|:-----------:|
-|  v0.0.7 | Baseline                                         |     1   |    90.94  |   12.33   |      ✅     |
-|  v0.0.8 | Chunk-based approach                             |     1   |    2.81*  |    0.01   |      ✅     |
+|  v0.0.7 | Baseline                                         |     1   |    90.94  |   12.33  |      ✅     |
+|  v0.0.8 | Chunk-based approach                             |     1   |    2.81*  |    0.01  |      ✅     |
+|  v0.0.9 | Sparse matrix-based approach                     |         |           |          |      ✅     |
+
+We have performed the following query over the 1-LUBM dataset:
+
+```
+PREFIX :  <http://www.Department14.University0.edu/>
+SELECT *
+WHERE {
+    :GraduateStudent94 ?predicate ?object .
+}
+```
+
+The results are in seconds:
+
+|                   	|          	|          	|          	|          	|          	|          	|          	|          	|          	|          	| **AVERAGE** 	| **STDEV** 	|
+|-------------------	|----------	|----------	|----------	|----------	|----------	|----------	|----------	|----------	|----------	|---------:	|-------------	|-----------	|
+| **RemoteHDT** 	| 0.006499 	| 0.006532 	| 0.006578 	| 0.007725 	| 0.006332 	| 0.006621 	| 0.006478 	| 0.006078 	| 0.006411 	| 0.009740 	|    0.006899 	|  0.001087 	|
+|   **SPARQL**  	|   0.0120 	|   0.0110 	|   0.0100 	|   0.0100 	|   0.0110 	|   0.0100 	|   0.0120 	|   0.0100 	|   0.0100 	|   0.0110 	|      0.0107 	|    0.0008 	|
+
+
 
 

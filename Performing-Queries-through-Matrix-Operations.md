@@ -37,9 +37,9 @@ objects = [
 ]
 
 Given that we already have represented the information in a bidimensional matrix, we can retrieve the relations like this:
-Subject = alan = 0 (index of the subjects list) 
-Object = uk = 6 (index of the objects list)
-Predicate = country = matrix[0][6] = 1 (remember we start at 1, 0 is reserved for no relation)
+ - Subject = alan = 0 (index of the subjects list) 
+ - Object = uk = 6 (index of the objects list)
+ - Predicate = country = matrix[0][6] = 1 (remember we start at 1, 0 is reserved for no relation)
 
 
 <p align="center" width="100%">

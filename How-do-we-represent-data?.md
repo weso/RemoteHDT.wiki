@@ -1,6 +1,6 @@
 ## The model in a nutshell
 
-Data is arranged in RemoteHDT as follows. First, we create a dictionary of non-repeated data, where each entry represents a mapping between a URI and a number. As such, we can highly compress the information stored in the resulting dump. Second, a 3-dimensional unweighted sparse matrix is created, where each axis represents either the Subjects, the Predicates, or the Objects. The way data is oriented can be arbitrarily chosen. To put it into perspective, provided the SPO orientation; data is going to be stored in s matrices, one per _different_ subject, where rows represent the predicates and columns the objects. The shape of each of the individual matrices will be p x o, where p is the number of unique predicates, and o is the same for the objects. At the end, we will have a 3-dimensional array having the shape of s x p x o. In case there's a mapping between a subject, predicate, and object, that is a triple, a 1 will be stored at its corresponding position in the array; a 0 will be stored otherwise.
+Data is arranged in RemoteHDT as follows. First, we create a dictionary of non-repeated data, where each entry represents a mapping between a URI and a number. As such, we can highly compress the information stored in the resulting dump. Second, a 2-dimensional weighted sparse matrix is created, where each axis represents either the Subjects or the Objects. The way data is oriented can be arbitrarily chosen. To put it into perspective, provided the SPO orientation; data is going to be stored in s matrices, one per _different_ subject, where rows represent the subjects and columns the objects. At the end, we will have a 2-dimensional array having the shape of s x o. In case there's a mapping between a subject, predicate, and object, that is a triple, a number will be stored at its corresponding position in the array indicating which predicate corresponds to that subject - object relation; a 0 will be stored otherwise.
 
 ### Sparse Arrays
 
@@ -30,7 +30,7 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
             :manufacturer     :GCHQ                   .
 ```
 
-As we have mentioned, a dictionary will be created where unique identifiers will be mapped to an unsigned integer value, corresponding to its index in the matrix. Note that for each dimension, the serialization starts at 0 again. That is, subjects will be mapped in a range from 0 to s - 1, while predicates will be in a range from 0 to p - 1, and objects will be from 0 to o - 1.
+As we have mentioned, a dictionary will be created where unique identifiers will be mapped to an unsigned integer value, corresponding to its index in the matrix. Note that for each dimension, the serialization starts at 0 again. That is, subjects will be mapped in a range from 0 to s - 1, while predicates will be in a range from 1 to p, and objects will be from 0 to o - 1.
 
 ```
 == Subjects =====================================================
@@ -39,14 +39,14 @@ As we have mentioned, a dictionary will be created where unique identifiers will
 2 --> <http://example.org/alan>
 3 --> <http://example.org/wilmslow>
 == Predicates ===================================================
-0 --> <http://example.org/employer>
-1 --> <http://example.org/country>
-2 --> <http://example.org/placeOfDeath>
-3 --> <http://example.org/placeOfBirth>
-4 --> <http://example.org/manufacturer>
-5 --> <http://example.org/dateOfBirth>
-6 --> <http://example.org/discoverer>
-7 --> <http://example.org/instanceOf>
+1 --> <http://example.org/employer>
+2 --> <http://example.org/country>
+3 --> <http://example.org/placeOfDeath>
+4 --> <http://example.org/placeOfBirth>
+5 --> <http://example.org/manufacturer>
+6 --> <http://example.org/dateOfBirth>
+7 --> <http://example.org/discoverer>
+8 --> <http://example.org/instanceOf>
 == Objects ======================================================       
 0 --> <http://example.org/warrington>
 1 --> <http://example.org/wilmslow>
@@ -59,42 +59,12 @@ As we have mentioned, a dictionary will be created where unique identifiers will
 8 --> <http://example.org/Human>
 ```
 
-Lastly, the three-dimensional matrix will be created where for each Triple in the aforementioned RDF dump, a 1 will be placed in its corresponding (x,y,z) position. Where x is the integer value representing the subject, y for the predicate, and z for the object.
+Lastly, the two-dimensional matrix will be created where for each Triple in the aforementioned RDF dump, a number will be placed in its corresponding (x,y) position. Where x is the integer value representing the subject, y for the object. 
+Here is an example of the resulting matrix
 
 ```
-[[[0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 1, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 1, 0, 0, 0],
-  [0, 0, 0, 0, 1, 0, 0, 0, 0]],
-
- [[0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 1, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0]],
-
- [[0, 0, 1, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 1, 0, 0, 0, 0, 0, 0, 0],
-  [1, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 1, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 1]],
-
- [[0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 1, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 1, 0, 0]]]
+ [[2, 4, 5, 0, 0, 0, 0, 7, 8],   
+  [0, 0, 0, 0, 0, 0, 1, 0, 0],     
+  [0, 0, 0, 0, 0, 5, 1, 0, 0],    
+  [0, 6, 0, 3, 5, 0, 0, 0, 0]]             
 ```

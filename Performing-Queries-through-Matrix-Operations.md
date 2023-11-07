@@ -5,36 +5,7 @@ Recall from the [model description](https://github.com/weso/RemoteHDT/wiki/How-d
 
 
 ## Example
-Supose this data:
-subjects = [
-    "<http://example.org/alan>",
-    "<http://example.org/warrington>",
-    "<http://example.org/wilmslow>",
-    "<http://example.org/bombe>"
-]
-
-predicates = [
-    "<http://example.org/country>",
-    "<http://example.org/dateOfBirth>",
-    "<http://example.org/discoverer>",
-    "<http://example.org/employer>",
-    "<http://example.org/instanceOf>",
-    "<http://example.org/manufacturer>",
-    "<http://example.org/placeOfBirth>",
-    "<http://example.org/placeOfDeath>"
-]
-
-objects = [
-    "\"1912-06-23\"^^<http://www.w3.org/2001/XMLSchema#date>",
-    "<http://example.org/GCHQ>",
-    "<http://example.org/Human>",
-    "<http://example.org/alan>",
-    "<http://example.org/computer>",
-    "<http://example.org/town>",
-    "<http://example.org/uk>",
-    "<http://example.org/warrington>",
-    "<http://example.org/wilmslow>"
-]
+Supose the data from [the previous example](https://github.com/weso/RemoteHDT/wiki/How-do-we-represent-data%3F#example):
 
 Given that we already have represented the information in a bidimensional matrix, we can retrieve the relations like this:
  - Subject = alan = 0 (index of the subjects list) 

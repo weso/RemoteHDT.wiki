@@ -60,7 +60,7 @@ WHERE {
 PREFIX :  <http://www.Department14.University0.edu/>
 SELECT *
 WHERE {
-    ?subject ?predicate :GraduteCourse34 .
+    ?subject ?predicate :GraduteCourse39 .
 }
 ```
 
